@@ -39,3 +39,41 @@ void loop() {
 ````
 ![IMG-4361](https://user-images.githubusercontent.com/131699688/234076107-bc17cba6-8329-47ac-9524-cf5e2e34b324.jpg)
 ![IMG-4362](https://user-images.githubusercontent.com/131699688/234076113-3a776567-2416-447f-95d3-1bbe7ed86efc.jpg)
+````
+int button = 12; // switch is on pin 12
+int redPin = 10;
+int yellowPin = 9;
+int greenPin = 8;
+
+void setup() {
+  // Set the traffic light pins as outputs
+  pinMode(redPin, OUTPUT);
+  pinMode(yellowPin, OUTPUT);
+  pinMode(greenPin, OUTPUT);
+
+  // Set the button pin as input
+  pinMode(button, INPUT);
+
+  // Set the traffic light to red initially
+  digitalWrite(redPin, HIGH);
+}
+
+void loop() {
+  if (digitalRead(button) == HIGH){
+    delay(15); // software debounce
+    if (digitalRead(button) == HIGH) {
+      delay(1000);
+      // if the switch is HIGH, ie. pushed down - change the lights!
+      digitalWrite(redPin, LOW);
+      digitalWrite(yellowPin, LOW);
+      digitalWrite(greenPin, HIGH);
+      delay(5000); // keep the green light on for 5 seconds
+      digitalWrite(greenPin, LOW);
+      digitalWrite(yellowPin, HIGH);
+      delay(2000); // keep the yellow light on for 2 seconds
+      digitalWrite(yellowPin, LOW);
+      digitalWrite(redPin, HIGH);
+    }
+  }
+}
+````
