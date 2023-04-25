@@ -1,5 +1,3 @@
-Welcome to the TEJ3-4M---Emir and Ami's Engineering-Project wiki!
-Code for Traffic Light so far!
 TRAFFIC LIGHT SYSTEM
 ````
 // Define pins for the traffic lights
