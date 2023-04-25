@@ -1,40 +1,29 @@
 Welcome to the TEJ3-4M---Emir and Ami's Engineering-Project wiki!
 Code for Traffic Light so far!
 ````
-// Define pins for the traffic lights
-int redPin = 10;
-int yellowPin = 9;
-int greenPin = 8;
+const int redLED = 10;    // assign pin 9 to red LED
+const int yellowLED = 9; // assign pin 10 to yellow LED
+const int greenLED = 8; // assign pin 11 to green LED
 
 void setup() {
-  // Set the traffic light pins as outputs
-  pinMode(redPin, OUTPUT);
-  pinMode(yellowPin, OUTPUT);
-  pinMode(greenPin, OUTPUT);
+  pinMode(redLED, OUTPUT);    // set red LED pin as output
+  pinMode(yellowLED, OUTPUT); // set yellow LED pin as output
+  pinMode(greenLED, OUTPUT);  // set green LED pin as output
 }
 
 void loop() {
-  // Turn on the green light for 2 seconds
-  digitalWrite(greenPin, HIGH);
-  delay(2000);
-
-  // Turn off the green light and turn on the yellow light for 2 seconds
-  digitalWrite(greenPin, LOW);
-  digitalWrite(yellowPin, HIGH);
-  delay(2000);
-
-  // Turn off the yellow light and turn on the red light for 2 seconds
-  digitalWrite(yellowPin, LOW);
-  digitalWrite(redPin, HIGH);
-  delay(2000);
-
-  // Turn off all lights
-  digitalWrite(greenPin, LOW);
-  digitalWrite(yellowPin, LOW);
-  digitalWrite(redPin, LOW);
-
-  // Delay before starting the loop again
-  delay(100);
+  digitalWrite(redLED, HIGH);    // red light on for 5 seconds
+  delay(5000);                   // wait for 5 seconds
+  digitalWrite(redLED, LOW);     // red light off
+  digitalWrite(yellowLED, HIGH); // yellow light on for 2 seconds
+  delay(2000);                   // wait for 2 seconds
+  digitalWrite(yellowLED, LOW);  // yellow light off
+  digitalWrite(greenLED, HIGH);  // green light on for 5 seconds
+  delay(5000);                   // wait for 5 seconds
+  digitalWrite(greenLED, LOW);   // green light off
+  digitalWrite(yellowLED, HIGH); // yellow light on for 2 seconds
+  delay(2000);                   // wait for 2 seconds
+  digitalWrite(yellowLED, LOW);  // yellow light off
 }
 ````
 ![IMG-4361](https://user-images.githubusercontent.com/131699688/234076107-bc17cba6-8329-47ac-9524-cf5e2e34b324.jpg)
