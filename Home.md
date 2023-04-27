@@ -1,4 +1,4 @@
-TRAFFIC LIGHT SYSTEM
+**TRAFFIC LIGHT SYSTEM**
 ````
 // Define pins for the traffic lights
 int redPin = 10;
@@ -38,7 +38,8 @@ void loop() {
 ````
 ![IMG-4361](https://user-images.githubusercontent.com/131699688/234076107-bc17cba6-8329-47ac-9524-cf5e2e34b324.jpg)
 ![IMG-4362](https://user-images.githubusercontent.com/131699688/234076113-3a776567-2416-447f-95d3-1bbe7ed86efc.jpg)
-PEDESTRIAN LIGHT SYSTEM
+
+**PEDESTRIAN LIGHT SYSTEM**
 ````
 int button = 11; // switch is on pin 12
 int redPin = 10;
@@ -131,4 +132,5 @@ void loop() {
   }
 }
 
+![IMG-4375](https://user-images.githubusercontent.com/130621059/234966568-24e3a17b-9f25-4e2a-b7e7-401b73879250.jpg)
 ````
