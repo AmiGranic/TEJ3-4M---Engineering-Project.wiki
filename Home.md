@@ -80,6 +80,8 @@ void loop() {
 ````
 ![IMG-4367](https://user-images.githubusercontent.com/131699688/234375426-c76af366-c9df-41e6-872b-48ccccb7ddb0.jpg)
 ![IMG-4368](https://user-images.githubusercontent.com/131699688/234375444-c43e2b7c-acf5-45ae-8f43-0a0547f42dd4.jpg)
+
+**PEDESTRIAN LIGHT WITH 4 NOTE RANDOM BUZZER**
 ````
 int button = 11; // switch is on pin 11
 int redPin = 10;
@@ -131,6 +133,7 @@ void loop() {
     }
   }
 }
+````
 
 ![IMG-4375](https://user-images.githubusercontent.com/130621059/234966568-24e3a17b-9f25-4e2a-b7e7-401b73879250.jpg)
-````
+
