@@ -40,7 +40,7 @@ void loop() {
 ![IMG-4362](https://user-images.githubusercontent.com/131699688/234076113-3a776567-2416-447f-95d3-1bbe7ed86efc.jpg)
 PEDESTRIAN LIGHT SYSTEM
 ````
-int button = 12; // switch is on pin 12
+int button = 11; // switch is on pin 12
 int redPin = 10;
 int yellowPin = 9;
 int greenPin = 8;
