@@ -79,3 +79,56 @@ void loop() {
 ````
 ![IMG-4367](https://user-images.githubusercontent.com/131699688/234375426-c76af366-c9df-41e6-872b-48ccccb7ddb0.jpg)
 ![IMG-4368](https://user-images.githubusercontent.com/131699688/234375444-c43e2b7c-acf5-45ae-8f43-0a0547f42dd4.jpg)
+````
+int button = 11; // switch is on pin 11
+int redPin = 10;
+int yellowPin = 9;
+int greenPin = 8;
+int buzzerPin = 5;
+
+void setup() {
+  // Set the traffic light pins as outputs
+  pinMode(redPin, OUTPUT);
+  pinMode(yellowPin, OUTPUT);
+  pinMode(greenPin, OUTPUT);
+
+  // Set the button pin as input
+  pinMode(button, INPUT);
+
+  // Set the buzzer pin as output
+  pinMode(buzzerPin, OUTPUT);
+
+  // Set the traffic light to red initially
+  digitalWrite(redPin, HIGH);
+}
+
+void loop() {
+  if (digitalRead(button) == HIGH){
+    delay(15); // software debounce
+    if (digitalRead(button) == HIGH) {
+      delay(1000);
+      // if the switch is HIGH, ie. pushed down - change the lights!
+      digitalWrite(redPin, LOW);
+      digitalWrite(yellowPin, LOW);
+      digitalWrite(greenPin, HIGH);
+
+      // Play 4 random notes with the buzzer
+      for (int i = 0; i < 4; i++) {
+        int note = random(500, 1500);
+        int duration = (300);
+        tone(buzzerPin, note, duration);
+        delay(duration + 20); // add a short pause between notes
+      }
+
+      delay(5000); // keep the green light on for 5 seconds
+      noTone(buzzerPin); // turn off the buzzer
+      digitalWrite(greenPin, LOW);
+      digitalWrite(yellowPin, HIGH);
+      delay(2000); // keep the yellow light on for 2 seconds
+      digitalWrite(yellowPin, LOW);
+      digitalWrite(redPin, HIGH);
+    }
+  }
+}
+
+````
