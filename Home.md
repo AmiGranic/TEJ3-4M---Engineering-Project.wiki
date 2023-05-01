@@ -137,3 +137,10 @@ void loop() {
 
 ![IMG-4375](https://user-images.githubusercontent.com/130621059/234966568-24e3a17b-9f25-4e2a-b7e7-401b73879250.jpg)
 
+**INTERSECTION SKETCH AND INITIAL BREADBOARD SETUP**
+![IMG-4386](https://user-images.githubusercontent.com/130621059/235513195-8f21ac1b-9344-4e6d-bb02-488106c431d9.jpg)
+
+![IMG-4385](https://user-images.githubusercontent.com/130621059/235513237-37e49633-39ed-4cdb-a0e7-0ead9c359f0c.jpg)
+
+
+
