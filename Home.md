@@ -143,4 +143,74 @@ void loop() {
 ![IMG-4385](https://user-images.githubusercontent.com/130621059/235513237-37e49633-39ed-4cdb-a0e7-0ead9c359f0c.jpg)
 
 
+int button1 = 11; // button 1 is on pin 11
+int button2 = 7; // button 2 is on pin 12
+int redPin = 10;
+int yellowPin = 9;
+int greenPin = 8;
+int buzzerPin = 12;
 
+void setup() {
+  // Set the traffic light pins as outputs
+  pinMode(redPin, OUTPUT);
+  pinMode(yellowPin, OUTPUT);
+  pinMode(greenPin, OUTPUT);
+  // Set buzzer pin as output
+  pinMode(buzzerPin, OUTPUT);
+  // Set the button pins as inputs
+  pinMode(button1, INPUT);
+  pinMode(button2, INPUT);
+
+  // Start the traffic light loop at green initially
+  digitalWrite(redPin, LOW);
+  digitalWrite(yellowPin, LOW);
+  digitalWrite(greenPin, HIGH);
+    tone(buzzerPin, 500);
+      delay(2000);
+      noTone(buzzerPin);  
+  delay(5000);
+}
+
+void loop() {
+  // Check if button 1 is pressed to start at green
+  if (digitalRead(button1) == HIGH) {
+    delay(15); // software debounce
+    if (digitalRead(button1) == HIGH) {
+      // Start the traffic light loop at green
+      digitalWrite(redPin, LOW);
+      digitalWrite(yellowPin, LOW);
+      digitalWrite(greenPin, HIGH);
+        tone(buzzerPin, 500);
+          delay(2000);
+          noTone(buzzerPin);      
+      delay(5000);
+    }
+  }
+  // Check if button 2 is pressed to start at red
+  if (digitalRead(button2) == HIGH) {
+    delay(15); // software debounce
+    if (digitalRead(button2) == HIGH) {
+      // Start the traffic light loop at red
+      digitalWrite(redPin, HIGH);
+      digitalWrite(yellowPin, LOW);
+      digitalWrite(greenPin, LOW);
+      delay(7000);
+    }
+  }
+if (digitalRead(button2) == LOW) 
+  if (digitalRead(button1) == LOW) {
+    // Traffic light loop: red 7 sec, yellow 2 sec, green 5 sec
+    digitalWrite(redPin, LOW);
+    digitalWrite(yellowPin, LOW);
+    digitalWrite(greenPin, HIGH);
+    tone(buzzerPin, 500);
+      delay(2000);
+      noTone(buzzerPin);
+      delay(5000);    
+    
+    digitalWrite(redPin, LOW);
+    digitalWrite(yellowPin, HIGH);
+    digitalWrite(greenPin, LOW);
+    delay(2000);
+}
+}
