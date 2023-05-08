@@ -142,7 +142,7 @@ void loop() {
 
 ![IMG-4385](https://user-images.githubusercontent.com/130621059/235513237-37e49633-39ed-4cdb-a0e7-0ead9c359f0c.jpg)
 
-
+''
 int button1 = 11; // button 1 is on pin 11
 int button2 = 7; // button 2 is on pin 12
 int redPin = 10;
@@ -214,3 +214,4 @@ if (digitalRead(button2) == LOW)
     delay(2000);
 }
 }
+''
