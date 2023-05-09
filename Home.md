@@ -221,44 +221,44 @@ if (digitalRead(button2) == LOW)
 int  WalkRequest = 0;  
 const  int WalkButton = 2;
 const int RedPedLED = 6;
-const int WhitePedLED = 7;
+const int GreenPedLED = 7;
 
-//  Setup Variables for Station 1 Traffic Light Components
+//  Setup for Traffic Light #1 
 const int Red1LED =  8;
 const int Yellow1LED = 9;
 const int Green1LED = 10;
 
-//  Setup Variables  for Station 2 Traffic Light Components
+//  Setup for Traffic Light #2
 const int Red2LED = 11;
 const int Yellow2LED  = 12;
 const int Green2LED = 13;
 
-// variables that will change:
-volatile  int buttonState = 0;  // variable for monitoring the pushbutton status.
+// Setup for watching button
+volatile  int buttonState = 0;  // variable for watching the pushbutton status.
 
+// Sets all LED's and the button as OUTPUT
 void setup() {
-  pinMode(RedPedLED, OUTPUT);  //  Sets all LED's as OUTPUT
-  pinMode(WhitePedLED, OUTPUT);
+  pinMode(RedPedLED, OUTPUT);  
+  pinMode(GreenPedLED, OUTPUT);
   pinMode(Red1LED,  OUTPUT);
   pinMode(Yellow1LED, OUTPUT);
   pinMode(Green1LED, OUTPUT);
   pinMode(Red2LED, OUTPUT);
   pinMode(Yellow2LED, OUTPUT);
   pinMode(Green2LED,  OUTPUT);
-  pinMode(WalkButton, INPUT);  //  Sets Push Button as INPUT
+  pinMode(WalkButton, INPUT);  
 
-  attachInterrupt(0, pin_ISR, CHANGE);  //  "Watches" in the background for a  button press
+  attachInterrupt(0, pin_ISR, CHANGE);  //  Watches in the background for a  button press
 
-  // Set Initial  state of all red LED to HIGH
+  // Set Initial  state of all red LED's to HIGH
   digitalWrite (Red1LED, HIGH);
   digitalWrite  (Red2LED, HIGH);
   digitalWrite (RedPedLED, HIGH);
 }
 
 void  loop() {
-  // put your main code here, to run repeatedly:
 
-  // Station  1 Timing
+  // Traffic light #1 Timing
   delay(2500);  //  2.5 Seconds of Red
   digitalWrite(Red1LED, LOW);  //  Sets Red1 OFF Green ON
   digitalWrite(Green1LED, HIGH);
@@ -270,10 +270,10 @@ void  loop() {
   digitalWrite(Red1LED,  HIGH);
 
   if (WalkRequest == 1) {  //  If the button has been pressed
-    WalkCycle();  //  Exit main loop and run WalkCycle () function
+    WalkCycle();  //  Exit main loop and run WalkCycle
   }
 
-  // Station 2 Timing
+  // Traffic light #2 Timing
   delay(2500);  //  2.5 Seconds of Red
   digitalWrite(Red2LED,  LOW); digitalWrite(Green2LED, HIGH);  //  Sets Red2 OFF Green ON
    delay(7000);  // 7 Seconds of Green
@@ -282,33 +282,29 @@ void  loop() {
   digitalWrite(Yellow2LED, LOW); digitalWrite(Red2LED, HIGH);  //  Sets Yellow2  OFF Red ON
 
   if (WalkRequest == 1) {  //  If the button has been pressed
-    WalkCycle();  //  Exit main loop and run WalkCycle () function
+    WalkCycle();  //  Exit main loop and run WalkCycle 
   }
 }
-
 void  WalkCycle() {
   delay(2500);  //  2.5 Second delay before "WALK" begins
-  digitalWrite (WhitePedLED, HIGH); digitalWrite (RedPedLED, LOW);  // Turn on White  Pedestrian Light
-  delay (15000);  // 15 Second delay to allow crossing street
-  digitalWrite (WhitePedLED, LOW); digitalWrite(WalkButton, LOW);  // Turn off White  Pedestrian Light
+  digitalWrite (GreenPedLED, HIGH); digitalWrite (RedPedLED, LOW);  // Turn on Green  Pedestrian Light
+  delay (5000);  // 15 Second delay to allow crossing street
+  digitalWrite (GreenPedLED, LOW); digitalWrite(WalkButton, LOW);  // Turn off Green  Pedestrian Light
   delay(250);
-  for (int x = 0; x < 5; x++) {  // Flash White  Ped LED 5X
-    digitalWrite(WhitePedLED, HIGH);
-    delay(250);
-    digitalWrite(WhitePedLED,  LOW);
-    delay(250);
+  for (int x = 0; x < 10; x++) {  // Flash Green Ped LED 10 times
+    digitalWrite(GreenPedLED, HIGH);
+    delay(750);
+    digitalWrite(GreenPedLED,  LOW);
+    delay(259);
   }
   digitalWrite(RedPedLED, HIGH);
   WalkRequest  = 0; //  Reset Push Button
-  asm volatile ("  jmp 0");  // Soft-reset of sketch.  Makes sure Station 1 "MAIN" always gets Green after a walk cycle
+  asm volatile ("  jmp 0");  // back to the top
 }
 
-
-
-
+//This is part of the button watching code
 void  pin_ISR() {
   buttonState = digitalRead(WalkButton);
-  (WalkRequest = 1);  //  Walk button has been pressed
-  // digitalWrite(WhitePedLED, buttonState);  // Test Light for Interrupt use only during testing!
+  (WalkRequest = 1);  //  This means the walk button has been pressed
 }
 ````
