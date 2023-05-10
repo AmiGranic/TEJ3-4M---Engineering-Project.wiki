@@ -308,3 +308,79 @@ void  pin_ISR() {
   (WalkRequest = 1);  //  This means the walk button has been pressed
 }
 ````
+````
+// Pin declarations
+const int buttonPin = 2; // the pin that the button is attached to
+const int digit1 = 9;    // pin for the first digit
+const int digit2 = 10;   // pin for the second digit
+const int digit3 = 11;   // pin for the third digit
+const int digit4 = 12;   // pin for the fourth digit
+
+// Segment mapping
+const int segA = 2;
+const int segB = 3;
+const int segC = 4;
+const int segD = 5;
+const int segE = 6;
+const int segF = 7;
+const int segG = 8;
+
+// Countdown value
+int count = 10;
+
+void setup() {
+  // Set pin modes
+  pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(digit1, OUTPUT);
+  pinMode(digit2, OUTPUT);
+  pinMode(digit3, OUTPUT);
+  pinMode(digit4, OUTPUT);
+  pinMode(segA, OUTPUT);
+  pinMode(segB, OUTPUT);
+  pinMode(segC, OUTPUT);
+  pinMode(segD, OUTPUT);
+  pinMode(segE, OUTPUT);
+  pinMode(segF, OUTPUT);
+  pinMode(segG, OUTPUT);
+}
+
+void loop() {
+  // Check if the button is pressed
+  if (digitalRead(buttonPin) == LOW) {
+    // Decrement the countdown value
+    count--;
+
+    // If the countdown has reached 0, reset to 10
+    if (count == 0) {
+      count = 10;
+    }
+  }
+
+  // Display the countdown value
+  displayNumber(count);
+
+  // Delay to control the refresh rate of the display
+  delay(10);
+}
+
+void displayNumber(int number) {
+  // Define the segment patterns for each digit
+  const int digitPatterns[] = {
+    // a, b, c, d, e, f, g
+    {1, 1, 1, 1, 1, 1, 0},  // 0
+    {0, 1, 1, 0, 0, 0, 0},  // 1
+    {1, 1, 0, 1, 1, 0, 1},  // 2
+    {1, 1, 1, 1, 0, 0, 1},  // 3
+    {0, 1, 1, 0, 0, 1, 1},  // 4
+    {1, 0, 1, 1, 0, 1, 1},  // 5
+    {1, 0, 1, 1, 1, 1, 1},  // 6
+    {1, 1, 1, 0, 0, 0, 0},  // 7
+    {1, 1, 1, 1, 1, 1, 1},  // 8
+    {1, 1, 1, 0, 0, 1, 1}   // 9
+  };
+
+  // Get the individual digits from the number
+  int thousands = number / 1000;
+  int hundreds = (number / 100) % 10;
+  int tens =
+````
