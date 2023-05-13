@@ -36,8 +36,6 @@ void loop() {
   delay(100);
 }
 ````
-![IMG-4361](https://user-images.githubusercontent.com/131699688/234076107-bc17cba6-8329-47ac-9524-cf5e2e34b324.jpg)
-![IMG-4362](https://user-images.githubusercontent.com/131699688/234076113-3a776567-2416-447f-95d3-1bbe7ed86efc.jpg)
 
 **PEDESTRIAN LIGHT SYSTEM**
 ````
@@ -78,8 +76,6 @@ void loop() {
   }
 }
 ````
-![IMG-4367](https://user-images.githubusercontent.com/131699688/234375426-c76af366-c9df-41e6-872b-48ccccb7ddb0.jpg)
-![IMG-4368](https://user-images.githubusercontent.com/131699688/234375444-c43e2b7c-acf5-45ae-8f43-0a0547f42dd4.jpg)
 
 **PEDESTRIAN LIGHT WITH 4 NOTE RANDOM BUZZER**
 ````
@@ -135,12 +131,7 @@ void loop() {
 }
 ````
 
-![IMG-4375](https://user-images.githubusercontent.com/130621059/234966568-24e3a17b-9f25-4e2a-b7e7-401b73879250.jpg)
-
 **INTERSECTION SKETCH AND INITIAL BREADBOARD SETUP**
-![IMG-4386](https://user-images.githubusercontent.com/130621059/235513195-8f21ac1b-9344-4e6d-bb02-488106c431d9.jpg)
-
-![IMG-4385](https://user-images.githubusercontent.com/130621059/235513237-37e49633-39ed-4cdb-a0e7-0ead9c359f0c.jpg)
 
 ````
 int button1 = 11; // button 1 is on pin 11
@@ -308,4 +299,3 @@ void  pin_ISR() {
   (WalkRequest = 1);  //  This means the walk button has been pressed
 }
 ````
-![unnamed](https://github.com/AmiGranic/TEJ3-4M---Engineering-Project/assets/131699688/1d89eac8-f967-4bb3-ac28-29c59da4d469)
