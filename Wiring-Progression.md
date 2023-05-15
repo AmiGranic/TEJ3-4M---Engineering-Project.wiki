@@ -14,5 +14,5 @@ PEDESTRIAN LIGHT SYSTEM - Basic 3 LED Cycle with Button and Buzzer on Green
 ![GroupPic-4](https://github.com/AmiGranic/TEJ3-4M---Engineering-Project/assets/131699688/de881f8d-665e-4031-a4ac-8242b19d7992)
 ![Traffic-Light-Pt3](https://github.com/AmiGranic/TEJ3-4M---Engineering-Project/assets/131699688/576f316f-1cc6-44b5-9683-59a907a7ffec)
 
-2 TRAFFIC LIGHT SYSTEM INTERSECTIN WITH PEDESTRIAN CROSSING - 6 LED Cycle with button to start walk sequence and buzzer on pedestrian green
+2 TRAFFIC LIGHT SYSTEM INTERSECTION WITH PEDESTRIAN CROSSING - 6 LED Cycle with button to start walk sequence and buzzer on pedestrian green
 ![Traffic-Light-Final](https://github.com/AmiGranic/TEJ3-4M---Engineering-Project/assets/131699688/bd0be11a-c045-4a19-841a-e3206d4467e8)
